@@ -81,8 +81,7 @@ stages:
          script: 'C:\Tools\infracost.exe breakdown --path=.'
          workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev'
        env:
-        HOME: C:\Users\harve
-        USERPROFILE: C:\Users\harve
+         INFRACOST_CONFIG_FILE: C:\Users\harve\.config\infracost\credentials.yml
  - stage: plan
    displayName: Plan and Review stage
    dependsOn: costStage
