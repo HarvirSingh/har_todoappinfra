@@ -10,8 +10,8 @@ terraform {
     resource_group_name  = "rg_1"
     storage_account_name = "devstgacctwe1"
     container_name       = "terraformstate"
-    key                  = "cd"
-    #use_azuread_auth     = true
+    key                  = "dev.terraformstate"
+    use_azuread_auth     = true
   }
 }
 
