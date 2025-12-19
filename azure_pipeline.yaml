@@ -86,7 +86,7 @@ stages:
        
  - stage: plan
    displayName: Plan and Review stage
-   dependsOn: costreview
+   dependsOn: costStage
    jobs:
     - job: terraformplan
       displayName: TerraformPlan
