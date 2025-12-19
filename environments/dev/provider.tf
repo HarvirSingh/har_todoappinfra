@@ -11,7 +11,7 @@ terraform {
     storage_account_name = "devstgacctwe1"
     container_name       = "terraformstate"
     key                  = "cd"
-    use_azuread_auth     = true
+    #use_azuread_auth     = true
   }
 }
 
