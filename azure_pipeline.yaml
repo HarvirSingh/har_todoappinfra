@@ -79,8 +79,9 @@ stages:
        inputs:
         targetType: 'inline'
         script: |
-         choco install infracost -y
-         infracost --version
+         C:\Tools\infracost.exe breakdown --path=.
+       env:
+        INFRACOST_API_KEY: $(INFRACOST_API_KEY)
 
      - task: PowerShell@2
        inputs:
