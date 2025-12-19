@@ -64,11 +64,10 @@ stages:
      - job: tflint
        displayName: tflint scanning
        dependsOn: tfsec
-       continueOnError: true
        steps:
-       - powershell: |
-          & "C:\Tools\tflint.exe" --chdir=environments/dev --recursive || exit 0
-         
+        - powershell: |
+           & "C:\Tools\tflint.exe" --chdir=environments/dev --recursive
+          continueOnError: true
        
  - stage: plan
    displayName: Plan and Review stage
