@@ -65,14 +65,9 @@ stages:
        displayName: tflint scanning
        dependsOn: tfsec
        steps:
-       - task: PowerShell@2
-         inputs:
-           targetType: 'inline'
-           script: |
-             winget install TerraformLinters.tflint
-             ls
-             tflint
-           workingDirectory: '$(System.DefaultWorkingDirectory)'
+       - powershell: |
+           "C:\Tools\tflint.exe" --chdir=environments/dev --recursive
+         
        
  - stage: plan
    displayName: Plan and Review stage
