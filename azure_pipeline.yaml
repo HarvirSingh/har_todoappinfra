@@ -78,6 +78,13 @@ stages:
      - task: PowerShell@2
        inputs:
         targetType: 'inline'
+        script: |
+         choco install infracost -y
+         infracost --version
+
+     - task: PowerShell@2
+       inputs:
+        targetType: 'inline'
         script: infracost breakdown --path=.
         workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev'
        env:
