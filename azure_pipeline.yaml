@@ -68,6 +68,13 @@ stages:
         - powershell: |
            & "C:\Tools\tflint.exe" --chdir=environments/dev --recursive
           continueOnError: true
+ - stage: costreview
+   displayName: Cost Review Stage
+   dependsOn: scanning
+   jobs:
+     - job: infracost
+       displayName: InfraCost Review
+       steps:
        
  - stage: plan
    displayName: Plan and Review stage
@@ -94,6 +101,7 @@ stages:
            workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev'
            environmentServiceNameAzureRM: 'harsptodoappazureinfra'
            environmentAzureRmOverrideSubscriptionID: '3d1ce785-6c4d-4565-bb5e-3b46939260a6'
+
     # - job: terraformapply
     #   displayName: TerraformApply
     #   steps:
