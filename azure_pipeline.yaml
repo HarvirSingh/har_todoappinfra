@@ -71,7 +71,7 @@ stages:
        
  - stage: plan
    displayName: Plan and Review stage
-   dependsOn: PreCommit
+   dependsOn: scanning
    jobs:
     - job: terraformplan
       displayName: TerraformPlan
