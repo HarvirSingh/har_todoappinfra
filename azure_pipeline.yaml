@@ -54,8 +54,16 @@ stages:
    displayName: SecurityScan Stage
    dependsOn: PreCommit
    jobs:
+     - job: tfsec
+       displayName: tfsec scanning
+       steps:
+       - task: tfsec@1
+         inputs:
+           version: 'v1.26.0'
+           dir: '$(System.DefaultWorkingDirectory)'
      - job: tflint
        displayName: tflint scanning
+       dependsOn: tfsec
        steps:
        - task: PowerShell@2
          inputs:
