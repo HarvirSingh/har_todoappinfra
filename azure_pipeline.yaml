@@ -17,6 +17,7 @@ stages:
           
    - job: terraforminit
      displayName: TerraformInit
+     dependsOn: TerraformInstall
      steps:
       - task: TerraformTask@5
         inputs:
@@ -31,6 +32,7 @@ stages:
           backendAzureRmKey: 'dev.terraformstate'
    - job: terraformvalidateplan
      displayName: TerraformValidate
+     dependsOn: terraforminit 
      steps:
       - task: TerraformTask@5
         inputs:
@@ -50,6 +52,7 @@ stages:
           workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev/'
  - stage: plan
    displayName: Plan and Review stage
+   dependsOn: PreCommit
    jobs:
     - job: terraformplan
       displayName: TerraformPlan
