@@ -61,7 +61,7 @@ stages:
          inputs:
            targetType: 'inline'
            script: 'tflint --chdir=. --recursive'
-           workingDirectory: '$(System.DefaultWorkingDirectory)'
+           workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev/'
        
  - stage: plan
    displayName: Plan and Review stage
