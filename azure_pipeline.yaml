@@ -1,0 +1,21 @@
+trigger: none
+
+pool: Default
+
+steps:
+- task: TerraformInstaller@1
+  displayName: Install Terraform
+  inputs:
+    terraformVersion: '1.14.3'
+
+- task: TerraformTask@5
+  inputs:
+    provider: 'azurerm'
+    command: 'init'
+    workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev'
+    backendServiceArm: 'harsptodoappazureinfra'
+    backendAzureRmOverrideSubscriptionID: '3d1ce785-6c4d-4565-bb5e-3b46939260a6'
+    backendAzureRmResourceGroupName: 'rg_1'
+    backendAzureRmStorageAccountName: 'devstgacctwe1'
+    backendAzureRmContainerName: 'terraformstate'
+    backendAzureRmKey: 'dev.terraformstate'
