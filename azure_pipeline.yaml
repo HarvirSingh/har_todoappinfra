@@ -80,9 +80,9 @@ stages:
          targetType: 'inline'
          script: 'C:\Tools\infracost.exe breakdown --path=.'
          workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev'
-      #  env:
-      #    INFRACOST_API_KEY: $(INFRACOST_API_KEY)
-       
+       env:
+        HOME: C:\Users\harve
+        USERPROFILE: C:\Users\harve
  - stage: plan
    displayName: Plan and Review stage
    dependsOn: costStage
