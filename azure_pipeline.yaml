@@ -68,8 +68,11 @@ stages:
        - task: PowerShell@2
          inputs:
            targetType: 'inline'
-           script: 'tflint --chdir=. --recursive'
-           workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev/'
+           script: |
+             winget install TerraformLinters.tflint
+             ls
+             tflint
+           workingDirectory: '$(System.DefaultWorkingDirectory)'
        
  - stage: plan
    displayName: Plan and Review stage
